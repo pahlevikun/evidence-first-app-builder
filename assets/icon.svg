@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Evidence-first document gate"><title>Evidence-first document gate</title><rect width="512" height="512" rx="96" fill="#161b20"/><path d="M128 360V112H352V224" fill="none" stroke="#f3eee4" stroke-width="48" stroke-linejoin="miter"/><path class="gate" d="M128 280L232 384L392 208" fill="none" stroke="#ed9864" stroke-width="48" stroke-linejoin="miter"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Evidence-first document gate">
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="#14110d" stroke="#2f2a21" stroke-width="6"/>
+  <g transform="translate(106 106) scale(0.586)">
+    <defs><linearGradient id="sqg26313d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#49525c"/><stop offset="1" stop-color="#1e2731"/></linearGradient></defs>
+    <path class="pop" d="M150 0H384L512 128V362A150 150 0 0 1 362 512H150A150 150 0 0 1 0 362V150A150 150 0 0 1 150 0Z" fill="url(#sqg26313d)"/>
+    <path class="pop d2" d="M384 0L512 128H384Z" fill="#f27b5c"/>
+    <g transform="translate(256 272) scale(1.12) translate(-256 -272)">
+    <g fill="none" stroke-width="40" stroke-linejoin="miter">
+      <path class="draw d3" d="M160 370 V200 H310 V242" stroke="#f3eee4" style="--l:370"/>
+      <path class="draw d4" d="M166 272 L232 338 L330 224" stroke="#ed9864" stroke-linecap="round" style="--l:250"/>
+    </g>
+    </g>
+  </g>
+</svg>
