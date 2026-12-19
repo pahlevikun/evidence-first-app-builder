@@ -15,6 +15,11 @@ No blocking row may remain open. A prototype or build cannot pass runtime checks
 | R7 | Open | Privacy traffic, licences, dependency/security/secret scans pass | &lt;sanitized reports and resolved findings&gt; | &lt;security&gt; |
 | R8 | Open | Production config, signatures, symbols and store metadata checked | &lt;artifact and approval records&gt; | &lt;release owner&gt; |
 | R9 | Open | Publish, observe, pause/rollback and support rehearsed | &lt;operations guide and rehearsal&gt; | &lt;operator&gt; |
+| R10 | Open | Golden screenshots current for every journey screen, light and dark; copy tests green | &lt;test report&gt; | &lt;QA&gt; |
+| R11 | Open | Shipped RTL locales (if any) have mirrored, tested layouts; handedness documented where relevant | &lt;screenshots/procedure&gt; | &lt;QA&gt; |
+| R12 | Open | Visual QA runbook walked with human sign-off, name and date recorded | &lt;visual QA file&gt; | &lt;owner&gt; |
+| R13 | Open | Telemetry consent off by default where required; remote config cannot grant entitlement; privacy labels accurate | &lt;config diff/test report&gt; | &lt;engineering&gt; |
+| R14 | Open | Exact candidate commit tagged after publish; merged branches deleted | &lt;tag link&gt; | &lt;release owner&gt; |
 
 ## Final decision and post-release check
 

@@ -15,7 +15,9 @@ The method is fixed. The stack is not. Choose the stack from the requirements (s
 - [Outputs and acceptance](references/outputs.md): artifact contracts for every phase and gate (section 4).
 - Planning templates: [build plan](templates/build-plan.md), [feature study](templates/feature-study.md), [ADR](templates/adr.md), [competitor study](templates/competitor-study.md) (section 5).
 - Design templates: [direction](templates/design-direction.md), [handoff](templates/handoff.md), [journey JSON](templates/app-journey.json) (section 9).
-- Proof templates: [checklist](templates/checklist.md), [testing guide](templates/testing-guide.md), [release checklist](templates/release-checklist.md) (sections 6-7 and phases 7-8).
+- Proof templates: [checklist](templates/checklist.md), [testing guide](templates/testing-guide.md), [release checklist](templates/release-checklist.md), [visual QA runbook](templates/visual-qa.md) (sections 6-7 and phases 7-8).
+- Ideation templates: [ideation record](templates/ideation.md), [spike review](templates/spike-review.md) (phase 0 and phase 1).
+- [Reference architectures](references/reference-architectures.md): proven module shapes per common stack, as starting points not mandates.
 - [Worked feature gate](examples/offline-ledger.md) and [journey example](examples/offline-ledger-journey.json): compact fictional records, with runtime gaps left explicit.
 
 **The heart of the method is docs and design before execution.** Most of the value comes from three things done before code: planning the features (section 5), building the design file in FigCraft (section 9), and writing the handoff that ties every screen to real logic. Code is the last step of a feature, not the first.
@@ -39,9 +41,11 @@ The only code allowed before the gate is a spike that answers a question the doc
 Use when starting a new app, or continuing one built with this method.
 Do not use for one-off scripts, or for a repo with its own established conventions (follow those).
 
+A house, team or family standard (design system laws, platform rules, ecosystem contracts) layers on top of this method. Where the two disagree on style or mechanism, the house standard wins; where they disagree on evidence or process, this method wins. Record the layering in the build plan.
+
 ## 1. Principles
 
-1. **Research before code.** Competitor study, feature study and a sharpened brief come before the first module. Every claim cites a source and a date. Your own reading is marked "inference".
+1. **Research before code.** Competitor study, feature study and a sharpened brief come before the first module. Every claim cites a source and a date. Your own reading is marked "inference". Mark evidence inline by tier: a sourced fact, an inference to validate, or a gap that needs checking. One post is one voice: never turn a single anecdote into a count, a percentage or a trend. A source you cannot open becomes a task for the owner, never a silent gap and never invented content. Every study ends with a limits section: what was not covered and what could not be verified.
 2. **Requirements pick the stack.** Write the requirements first, then choose the stack in an ADR. A shared native core is a choice for specific needs, not a default.
 3. **Logic apart from UI.** Domain logic lives in a module with no UI, no platform APIs and no user-facing strings. It returns data and typed codes. The UI layer owns screens, permissions, storage, billing and sharing.
 4. **Ports for anything swappable.** A platform service, an ML model, a third-party SDK or a file format sits behind an interface. The core owns the flow. The port only does the swappable part.
@@ -99,13 +103,15 @@ Use the outputs reference in Bundle files as the acceptance contract for each ph
 
 Each phase ends with its docs and checklist ticks committed.
 
-### Phase 0. Brief and research (docs only)
+### Phase 0. Ideation, brief and research (docs only)
 
-1. `docs/00-platform-approach.md`: options per platform, dated constraints found.
-2. `docs/01-competitor-study.md`: table *App | Free tier | Paid | Paywalled*. Per competitor: Features, Complaints (from reviews), **Take**, **Skip**. End with "Our position".
-3. `docs/02-core-approach.md`: candidates for the hard part, compared on licence, size, speed, accuracy.
-4. `docs/03-build-plan.md`, opening with **0. Sharpened brief** (section 5.3), then **Definition of done** as *# | Criterion | Bar | Checked by* (mark unmeasured bars "tune"), milestones that each end in a check a third party can run, spikes, and open items for the owner (name, minimum OS, pricing).
-5. Feature studies (`04-`, `06-`, ...): F-numbered features with what/why, module, function signatures, algorithm, interface shape, licence of any model, and **one test recipe per feature** (section 6).
+1. `docs/idea.md`: the raw idea, written the day it appears — the job in one sentence, who hurts today, what they use instead, why now. This anchor lets later research be checked against the original intent instead of drifting silently.
+2. Ideation record (template in 5.12): diverge first — list every shape the product could take across the whole category before picking one — then converge to a shortlist of at most three, each with a differentiator named in one phrase. A differentiator that cannot be named in one phrase is not a differentiator. Test the idea against the kill criteria (5.13); killing or pivoting here costs research, not months.
+3. `docs/00-platform-approach.md`: options per platform, dated constraints found. Include the store-review position of the product category — a category the stores reject is fatal, and the time to learn that is now.
+4. `docs/01-competitor-study.md`: table *App | Free tier | Paid | Paywalled*. Per competitor: Features, Complaints (from reviews), **Take**, **Skip**. Mark dead competitors with their death date and cause where knowable — they are the cheapest research you will ever read. End with "Our position".
+5. `docs/02-core-approach.md`: candidates for the hard part, compared on licence, size, speed, accuracy. Open with the existing-asset audit (5.14): what the team already owns that this product needs.
+6. `docs/03-build-plan.md`, opening with **0. Sharpened brief** (section 5.3), then **Definition of done** as *# | Criterion | Bar | Checked by* (mark unmeasured bars "tune"), milestones that each end in a check a third party can run, spikes, and open items for the owner (name, minimum OS, pricing). The markets decision belongs here, before design: it fixes the launch language list.
+7. Feature studies (`04-`, `06-`, ...): F-numbered features with what/why, module, function signatures, algorithm, interface shape, licence of any model, and **one test recipe per feature** (section 6).
 
 ### Phase 0b. Feature planning and design (before any feature code)
 
@@ -116,9 +122,11 @@ Each phase ends with its docs and checklist ticks committed.
 
 ### Phase 1. Spike the unknowns
 
-- Prove the riskiest thing end to end on every target (desktop, iOS simulator, Android emulator, browser) before building more.
+- Write the decision as a draft ADR first — the best hypothesis, with the exact decision points the spike must settle. This forces the question into words.
+- Prove the riskiest thing end to end on every target (desktop, iOS simulator, Android emulator, browser) before building more. Measure numbers, not impressions.
 - Write `docs/spikes/s0-<topic>.md` (template in 5.4).
 - Write ADR 0001 from what the spike proved.
+- When the spike contradicts an earlier decision, write a spike review (template in 5.4a): walk every decision point of the original ADR with a verdict — confirmed or amended — each with the measured evidence. State what would reopen each decision. A spike that ends without confirming or amending anything was not a spike; it was procrastination.
 
 ### Phase 2. Fundamentals as vertical slices
 
@@ -144,11 +152,18 @@ Each phase ends with its docs and checklist ticks committed.
 
 - Product plan: "Recommendation in one page" first, then tiers, prices, trial, and what is never paywalled. The free/paid boundary lives in `contract/features.json`.
 - Sensible defaults: generous free core, no ads, no watermark, no forced account, yearly + lifetime plans, a trial reminder before charging, no dark patterns.
+- Honest paywall mechanics: the price shown is the store's own localized price string, never a hardcoded one; restore purchase is visible without scrolling; no fake urgency (countdowns, "only today", invented discounts).
+- Price changes grandfather early buyers — existing paying users keep their terms. This is a trust decision, not a revenue decision.
+- Regional tiers are validated per store console before submission: a price that is trivial in one market can be a day's wage in another, and store tier mappings are not automatic.
+- For markets where cards and subscriptions are rare, consider prepaid non-renewing passes (a day, a week) bought through local payment rails instead of or alongside subscriptions. The pass expires; nothing renews silently.
 - Extend the design file with new pages for new feature groups (section 9.7), never by redrawing old pages.
 
 ### Phase 7. App spec and platform checklists
 
 - `docs/app-spec.md`: v1 allowlist *Ships in v1 | Later*, feature IDs, screens and routes, content model, purchase recovery, telemetry (consent-based, error taxonomy), security, architecture, build environments (staging, production), accessibility and localisation, test gates, platform parity rules, open items.
+- Telemetry discipline: analytics and crash reporting are opt-in and off by default where the law or store rules require it, consent is one switch the user can find, and no identity-for-ads framework is ever linked. Store privacy labels state exactly what is collected — a label written to look good rather than to be true is a finding.
+- Remote config and analytics keys live in versioned contract files, validated by tests — never stringly-typed in app code. Remote config tunes behaviour; it never grants or revokes a paid entitlement. Entitlement comes from the store receipt alone.
+- Error reporting uses stable synthetic codes, never user content, file paths, or free-text device data.
 - Per platform: README, architecture diagram (UI, domain, data, core), build variants, telemetry setup, running-and-testing.
 - `CHECKLIST-<PLATFORM>.md` per platform with the same meaning per step. Never copy a tick across platforms. `CHECKLIST-RELEASE.md` is the go/no-go with evidence for every platform.
 - App architecture default: UI, then domain use cases, then repositories, then data adapters and the core. Presentation calls use cases only. Domain imports no platform or vendor SDK. Errors are mapped once at the data boundary. About 80% coverage on domain, data and presentation logic.
@@ -157,6 +172,9 @@ Each phase ends with its docs and checklist ticks committed.
 
 - Build each screen from its handoff frame, in checklist order, against the real core.
 - A step is done when it works on simulator or emulator, in every launch language, light and dark, with screen-reader labels, and its states match the design.
+- Golden screenshot tests pin every journey screen in light and dark — name them by journey key so a diff points at the exact journey it broke. Review goldens like code: a golden nobody looks at is a rubber stamp.
+- Copy tests pin the strings that cost money or trust: paywall claims, destructive confirmations, permission rationales, empty-state promises. A paraphrase that slips past review in these strings is a defect, not a preference.
+- Visual QA closes with a human. An agent can prepare the runbook evidence, but pixel sign-off is the owner's — write the name and date in the release checklist.
 
 ## 5. Planning in depth
 
@@ -222,6 +240,10 @@ Rules: one commit per task. Each task names exact types so later tasks can consu
 
 Question. Setup (versions, devices). Table *Check | Result | Evidence*. Timings labelled desktop, simulator, device. Sizes. Findings that shape the code. Decision, with the ADR link.
 
+### 5.4a Spike review template (`docs/spikes/sN-review.md`)
+
+One row per decision point from the original ADR: *Decision point | Verdict | Evidence | Revisit when*. Verdicts are CONFIRMED or AMENDED, nothing softer. Evidence is a measurement, not an impression. "Revisit when" names a concrete trigger (a surface size, a count, a platform change); a decision nothing could reopen is a religion, not a decision. The review recommends; the owner accepts.
+
 ### 5.5 ADR template (`docs/adr/NNNN-<slug>.md`)
 
 ```text
@@ -240,6 +262,7 @@ Typical ADRs: stack and architecture, storage, telemetry, monetisation, each mod
 
 - Propose, do not ask open questions. Give a recommendation and 2-3 options.
 - Record the owner's call with the date in the checklist gate rules.
+- Record the recommendation and the owner's decision even when they diverge — both, with the date. The divergence is the record: it shows what was considered and who decided. Agents recommend, the owner decides.
 - Mark steps that need the owner (a decision, a device, an account) as `(owner)`.
 
 ### 5.7 Feature study format (one section per feature)
@@ -291,11 +314,36 @@ Before the feature list, the study states the boundaries that shape every featur
 
 ### 5.11 Naming and store listing (owner decides)
 
-1. **Shortlist 3-5 names**: easy to hear on a call, easy to spell, two syllables is ideal, meaning in the home market and neutral elsewhere. Check each against the app stores, domains and trademarks. Drop any that collide or that borrow a competitor's mark.
+1. **Shortlist 3-5 names**: easy to hear on a call, easy to spell, two syllables is ideal, meaning in the home market and neutral elsewhere. Check each against the app stores, domains and trademarks, and record what you collided with, dated — even when the answer is "nothing". Drop any that collide or that borrow a competitor's mark.
 2. **Competitor naming patterns**: table *App | Store name | Pattern* (literal, brand + keyword, keyword-first). Note what the top results actually use.
 3. **Keyword research**: table *Keyword | Searches/mo | Difficulty | Note*, with the source tool and date. Find the head keyword and the open, low-difficulty niches.
 4. **Fit the fields**: name and subtitle are capped (30 characters on both main stores). The name carries brand + head keyword (`Brand: Head Keyword`). The subtitle is for conversion and names the top use cases. The hidden keyword field (100 characters) takes the long tail. Count characters and never repeat a word across fields.
 5. Present one recommendation with rejected alternatives and why. Once the owner locks it, apply the name everywhere in one pass and commit it on its own.
+
+### 5.12 Ideation record (`docs/ideation.md`, template in Bundle files)
+
+The ideation phase is where cheap mistakes are made; every step has a written deliverable. "Decided in chat" is not a deliverable.
+
+1. **Idea note**: the raw paragraph from the day the idea appeared.
+2. **Divergence table**: every shape the product could take, across the whole category. Breadth first, verdict later — a teardown that only covers the shape you already wanted is not research.
+3. **Shortlist**: at most three shapes, each with a one-phrase differentiator and one sentence of positioning.
+4. **Kill test** (5.13) applied to the pick, with the outcome written down.
+5. **Owner decision** with the date — build, pivot or kill.
+
+### 5.13 Kill criteria and the graveyard note
+
+Kill or pivot when any of these is true:
+
+- The store or platform constraint is fatal for the category, and no compliant path exists.
+- The differentiator cannot be named in one phrase after the teardown.
+- The monetization shape requires paywalling the core loop, or carries a marginal cost per user with no plan.
+- A dead competitor died of the same wound this product would have.
+
+A killed or pivoted idea gets a dated note in `docs/` — what it was, why it stopped, what the research cost and what it taught. The note is kept forever, and the research is never deleted. A pivot without preserved research forces the next person to re-pay the cost.
+
+### 5.14 Existing-asset audit (before any architecture decision)
+
+Before choosing what to build, audit what the team already owns: modules, services, cores, design systems, fixture sets, licenses. Table *Capability needed | Existing asset | Reuse / extend / build new | Why*. Assets exist because earlier projects asked this question late; ask it first. The audit covers capabilities, not just code — a tested fixture corpus or an approved licence review is also an asset.
 
 ## 6. Vertical slice recipe (every core feature)
 
@@ -359,6 +407,8 @@ This file is the completion contract for the project.
 - Commits carry the human author. No bot co-author trailers unless the owner wants them.
 - Never trust a piped or truncated gate. Check the real exit code.
 - Commit at natural checkpoints ("commit first") before starting the next idea, so each round of feedback is easy to review and revert.
+- Tag the commit that ships to a store, every time. A repository that cannot answer "which commit is in the store right now" has a hole in its memory.
+- Delete branches on merge (make it the repo default). A stale-branch pile hides the one branch that actually matters.
 - "Atomic, covering all" means every eligible change ends up in a focused commit: split shared files with partial staging (`git add -p`, or patch files when non-interactive), one commit per locale catalog, layout fix, copy change and feature. Each commit builds. Leave unrelated or pre-existing changes and nested repos untouched, and list them. Do not push unless asked.
 
 ## 9. Design in depth (FigCraft)
@@ -515,6 +565,8 @@ Once chosen, apply the name and identity everywhere in the same pass (file, dire
 - A prototype route or a polished frame is not runtime evidence. Label it "design artifact, not a working app".
 - Previews rendered with fallback fonts do not verify platform fonts. Mark those checks unverified until rendered on the target.
 - Design every state, both themes, every launch language, large font scale, and RTL if in scope.
+- RTL ships whole or not at all: a right-to-left locale may only ship when the mirrored layout is implemented and tested. Shipping translated strings over a left-to-right layout is a failure mode, not a partial win.
+- For apps with one-handed physical controls (capture, scan, shutter, primary action), write down the handedness decision: controls follow the user's dominant hand independently of reading direction — two separate axes — or a documented reason the app does not need it. An undocumented absence is not a decision.
 - No dead ends: a deferred feature has no tile, route or paid benefit.
 - The free/paid boundary in the UI matches `contract/features.json`. Locked items say what unlocks them and never nag.
 - Avoid generic stock icon sets and template looks. Aim for a bespoke identity with character.
@@ -555,10 +607,12 @@ The loop that turns docs into a product the owner likes:
 - Separate facts from inference. Mark proposals as proposals.
 - State limits plainly: "desktop numbers are not phone numbers", "a successful build does not pass a runtime gate".
 - Keep context notes for long-running work (what was done, evidence commands, open items).
+- Record the methods, skills and tools used for the work — and the recommendations they produced that were rejected, with the reason. A rejected recommendation with a written reason teaches; a silent rejection is lost.
 
 ## 11. Guardrails
 
 - Never claim done without evidence. Never tick a step from a prototype, a static review or a build alone.
+- Visual sign-off is human-only. An agent may assemble screenshots, diffs and the runbook, but it never certifies its own pixels as approved. The human closure is recorded with a name and date.
 - Never put UI strings, UI state or interaction in the core. Never fork core logic into an app.
 - Never commit models, datasets, generated code, build output or secrets. Pin downloads by sha256.
 - Never ship a model or library with an unclear or non-commercial licence. Record the decision and ship a classic fallback.
@@ -597,3 +651,12 @@ The loop that turns docs into a product the owner likes:
 - [ ] Name and store fields (if any) fit the character limits, and the owner locked them.
 - [ ] Brand directions were compared, the owner chose one, and the assets come from a script.
 - [ ] Web surfaces pass the responsive matrix, i18n key checks, and SEO checks. Anything local-only is labelled as not deployed.
+- [ ] `docs/idea.md` and the ideation record exist; divergence, shortlist and kill test are written, with the owner's decision and date.
+- [ ] Spikes that touched existing decisions have a spike review with per-point verdicts and revisit triggers.
+- [ ] Research shows evidence tiers inline, one-voice discipline, and a limits section per study.
+- [ ] The existing-asset audit was written before the architecture ADR.
+- [ ] Golden screenshots pin journey screens in light and dark; copy tests pin money and trust strings.
+- [ ] Remote config cannot grant entitlement; telemetry is consent-based with honest store privacy labels.
+- [ ] Any shipped RTL locale has mirrored, tested layouts — not strings alone. The handedness decision is documented.
+- [ ] The shipped commit is tagged; merged branches are deleted.
+- [ ] Visual QA closed with a human sign-off, name and date recorded.

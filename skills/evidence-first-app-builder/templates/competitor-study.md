@@ -15,6 +15,27 @@ Market/platform: &lt;scope&gt;. Studied: &lt;YYYY-MM-DD&gt;.
 - Skip: &lt;behavior and reason it does not serve our scope&gt;.
 - Unknown/inference: &lt;unverified claims and how to test them&gt;.
 
+## Dead competitors
+
+| App | Death date | Cause where knowable | Lesson for us |
+|---|---|---|---|
+| &lt;app, if any&gt; | &lt;YYYY or unknown&gt; | &lt;sourced reason, or unknown&gt; | &lt;one line&gt; |
+
+## Evidence discipline
+
+- Mark every claim by tier: sourced fact (with link and access date), inference
+  (marked, with how it could be validated), or needs-checking.
+- One post is one voice: a single review or anecdote never becomes a count,
+  a percentage or a trend.
+- Sources that cannot be opened (login walls, blocked regions) become a task
+  list for the owner — linked, dated, never silently dropped.
+
+## Research limits
+
+<What was not covered, what could not be verified, which markets or platforms
+were excluded and why. An empty limits section means the study was not honest
+with itself.>
+
 ## Our position
 
 <User, promise, measurable differentiator and exclusions. Link changed rows in
