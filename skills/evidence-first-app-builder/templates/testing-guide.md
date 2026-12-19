@@ -15,6 +15,8 @@ For a Node stack, use pnpm commands and the repository's declared package script
 | Fixture | &lt;input to output&gt; | &lt;actual harness command&gt; | &lt;output path and metric bar&gt; |
 | Consumer | &lt;public API on target&gt; | &lt;target command&gt; | &lt;asserted result&gt; |
 | Device/UI | &lt;real flow and failure recovery&gt; | &lt;steps, device/OS&gt; | &lt;screens and preserved data&gt; |
+| Golden UI | Journey screens match approved pixels, light and dark | &lt;screenshot test command&gt; | &lt;diff report: zero unexpected changes&gt; |
+| Copy | Money and trust strings unchanged | &lt;copy test command&gt; | &lt;test count/result&gt; |
 
 ## Try your own synthetic input
 

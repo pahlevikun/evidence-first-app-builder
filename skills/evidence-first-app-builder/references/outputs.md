@@ -14,6 +14,7 @@ procedure, result and durable report path. Missing proof leaves a row open.
 | Core approach | `docs/02-core-approach.md` | Candidates, licences, size, speed, accuracy, risk | Hardest unknowns have bounded spikes, no stack assumed | Comparison and spike links |
 | Build plan | `docs/03-build-plan.md` | Sharpened brief, rewritten prompt, DoD bars, milestones, spikes, owner decisions | Every milestone has a runnable check, unmeasured bars say tune | Owner scope approval with date |
 | Feature studies | `docs/04-feature-study.md` | F-ids, what/why/how, options/licences, module, signatures, tests | Every in-scope feature has normal, empty and error recipes | Source links and fixture plan |
+| Ideation record | `docs/ideation.md`, `docs/idea.md` | Idea note, divergence table, shortlist, kill test, owner decision | Differentiator named in one phrase, kill criteria tested with evidence | Dated owner decision; graveyard note if killed or pivoted |
 
 ## Phase 0b: feature planning and design
 
@@ -37,6 +38,7 @@ may remain explicit implementation tasks, but design/spec gaps block the gate.
 |---|---|---|---|---|
 | Spike report | `docs/spikes/s0-<topic>.md` | Question, timebox, targets, setup, command, results, limits | Riskiest path runs on every selected target or is explicitly rejected | Raw sanitized logs, device/OS, measured output |
 | Stack ADR | `docs/adr/0001-stack-choice.md` | Status, context, decision, evidence, consequences, alternatives | Owner accepts based on spike results, unsupported claims stay provisional | Approval date and spike links |
+| Spike review | `docs/spikes/sN-review.md` | Per-point verdicts, evidence, revisit triggers | Every original decision point is confirmed or amended with measured evidence; reversibility stated | Owner acceptance with date |
 
 ## Phase 2: fundamentals
 
@@ -95,6 +97,7 @@ Generated bindings are required only when the chosen architecture uses them.
 | Implemented screens | `apps/<platform>/` | Handoff-backed UI, use cases, adapters, state tests | Real logic matches frames in launch languages, both themes and accessibility modes | UI tests and screenshots per relevant state/target |
 | Coverage audit | `design/UI-COVERAGE.md`, `design/UI-UX-AUDIT.md` | Feature/frame/route/runtime mapping, gaps, severity | No unexplained missing state, known limits stated | Frame comparison and device review |
 | Release decision | `docs/CHECKLIST-RELEASE.md` | Candidate, product/recovery, security/privacy, performance, signed artifacts, approvals, rollout/rollback | No blocking row open, every target proven, owner approves exact candidate | Commit/build/hash, device/OS, test reports, sign-offs |
+| Visual QA closure | `docs/VISUAL-QA.md` or per-release equivalent | QA matrix modes, per-screen evidence, sign-off | Human sign-off recorded with name and date; agents never self-certify pixels | Walked runbook with screenshots per mode |
 | Operations guide | `docs/guides/operations.md` | Publish, observe, pause/rollback, support and recovery | Operator can recover without guessing or exposing secrets | Rehearsal record and approved release decision |
 
 A build alone never passes runtime or visual gates. Release evidence must cover

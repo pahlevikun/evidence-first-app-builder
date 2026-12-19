@@ -31,7 +31,7 @@ The skill is at [`skills/evidence-first-app-builder/SKILL.md`](skills/evidence-f
 skills/evidence-first-app-builder/
   SKILL.md                 Method, phases and docs-and-design gate
   references/              Folder structure and per-phase output contracts
-  templates/               Ten fill-in planning, design and proof artifacts
+  templates/               Thirteen fill-in planning, design and proof artifacts
   examples/                One fictional feature gate and journey manifest
 ```
 
@@ -44,7 +44,7 @@ separates a passed design gate from still-unproven runtime behavior.
 | Section | Covers |
 |---|---|
 | Docs-and-design gate | What must exist before any feature code |
-| Planning | Doc order, plan template, sharpened brief, spikes, ADRs, feature study format, priority matrix, market and form-factor study, naming and store listing |
+| Planning | Doc order, ideation and kill criteria, plan template, sharpened brief, spikes and spike reviews, ADRs, feature study format, priority matrix, market and form-factor study, naming and store listing |
 | Stack choice | How requirements pick the architecture |
 | Vertical slices | The eight things every feature needs to be done |
 | Checklists | Gate rules and evidence format |
