@@ -20,6 +20,10 @@ No blocking row may remain open. A prototype or build cannot pass runtime checks
 | R12 | Open | Visual QA runbook walked with human sign-off, name and date recorded | &lt;visual QA file&gt; | &lt;owner&gt; |
 | R13 | Open | Telemetry consent off by default where required; remote config cannot grant entitlement; privacy labels accurate | &lt;config diff/test report&gt; | &lt;engineering&gt; |
 | R14 | Open | Exact candidate commit tagged after publish; merged branches deleted | &lt;tag link&gt; | &lt;release owner&gt; |
+| R15 | Open | Dependency CVE scan clean or exceptions written with reason+expiry; secret scan covers full history | &lt;scan reports&gt; | &lt;security&gt; |
+| R16 | Open | Android release minified + resources shrunk, keep-rules reviewed; no debuggable artifact; entitlements verify against store receipts | &lt;build config, artifact inspection&gt; | &lt;engineering&gt; |
+| R17 | Open | First-run path verified on device: core value before any wall, permissions in context, no paywall or tracking prompt on first run | &lt;procedure/video&gt; | &lt;QA&gt; |
+| R18 | Open | Essential states verified per screen: empty teaches + offers first action, offline is designed where applicable | &lt;screens/procedure&gt; | &lt;QA&gt; |
 
 ## Final decision and post-release check
 

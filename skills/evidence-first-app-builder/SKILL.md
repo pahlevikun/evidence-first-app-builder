@@ -18,6 +18,7 @@ The method is fixed. The stack is not. Choose the stack from the requirements (s
 - Proof templates: [checklist](templates/checklist.md), [testing guide](templates/testing-guide.md), [release checklist](templates/release-checklist.md), [visual QA runbook](templates/visual-qa.md) (sections 6-7 and phases 7-8).
 - Ideation templates: [ideation record](templates/ideation.md), [spike review](templates/spike-review.md) (phase 0 and phase 1).
 - [Reference architectures](references/reference-architectures.md): proven module shapes per common stack, as starting points not mandates.
+- [Stage micro-checklists](references/stage-checklists.md): the fine-grained per-phase completion contract — copy each block into the project checklist and tick with evidence.
 - [Worked feature gate](examples/offline-ledger.md) and [journey example](examples/offline-ledger-journey.json): compact fictional records, with runtime gaps left explicit.
 
 **The heart of the method is docs and design before execution.** Most of the value comes from three things done before code: planning the features (section 5), building the design file in FigCraft (section 9), and writing the handoff that ties every screen to real logic. Code is the last step of a feature, not the first.
@@ -97,9 +98,22 @@ Rules for the decision:
 - If a shared native core is chosen: generated bindings only (no hand-written glue), one runtime per process for heavy engines, and package tests on each platform.
 - Python or other dev tools never link the app. They talk to it through files and a CLI.
 
+Toolchain discipline, whatever the stack:
+
+- Pin the latest stable of every element at birth — language, build plugins, store billing SDKs, crash/analytics kits. Latest stable means not beta, not RC, not a milestone; nightly never ships.
+- One version catalog per repo (a version catalog file, one package manifest, one Xcode project setting) — version numbers never appear inline in build files.
+- The minimum OS floor is a reach decision recorded in the build plan with a reason; compile and target SDK levels track the current stable release.
+- An upgrade is its own commit, never smuggled into a feature commit. A major-version bump of the language or build system gets the spike treatment: build, run the suite, walk the QA matrix.
+- Exact pinned versions, lockfiles committed. A dependency published less than a week ago is not adopted without a written reason — most supply-chain attacks are caught inside that window.
+
+Product-class shapes that change the spike:
+
+- **A game** spikes fun, not technology: the core loop playable in primitive form within days, refined through repeated playtests. A loop that is not fun in primitive form dies — graphics will not save it. Audio and art assets are properly licensed or made in-house, never fabricated without rights. Engine choice weighs licence fit (royalties, accounts, telemetry), export targets and binary size against the team's skill.
+- **A browser extension** ships on the current manifest generation, justifies every permission in one line in the spec, decides single- or multi-browser explicitly at birth (retrofitting a second browser costs far more), and treats its permissions list as the product's privacy contract.
+
 ## 4. Phases, step by step
 
-Use the outputs reference in Bundle files as the acceptance contract for each phase.
+Use the outputs reference in Bundle files as the acceptance contract for each phase, and the stage micro-checklists reference as the per-phase line-by-line completion contract — copy each block into the project checklist.
 
 Each phase ends with its docs and checklist ticks committed.
 
@@ -147,6 +161,7 @@ Each phase ends with its docs and checklist ticks committed.
 
 - Package the core for each app with tests that call every new public entry on the simulator, emulator or browser.
 - Optional add-ons (third-party SDKs, extra models) ship as separate packages.
+- The repository README is the product's storefront: generated banner and icon up top (never hand-made one-offs), the one-sentence direction, then the docs map. The asset family — icon and banner in light and dark variants, a mono variant, animated variants where the brand system produces them — lives in one canonical folder under one naming convention, with a static fallback committed beside every animated asset.
 
 ### Phase 6. Product, monetisation, design
 
@@ -156,6 +171,9 @@ Each phase ends with its docs and checklist ticks committed.
 - Price changes grandfather early buyers — existing paying users keep their terms. This is a trust decision, not a revenue decision.
 - Regional tiers are validated per store console before submission: a price that is trivial in one market can be a day's wage in another, and store tier mappings are not automatic.
 - For markets where cards and subscriptions are rare, consider prepaid non-renewing passes (a day, a week) bought through local payment rails instead of or alongside subscriptions. The pass expires; nothing renews silently.
+- First-run doctrine: the first session reaches the product's core value before any wall — no account wall, no paywall, no tracking prompt on first run. Permission asks fire in context at the moment the feature needs them, never as a batch of launch dialogs. Onboarding teaches by doing or gets out of the way; a tutorial carousel nobody reads is not onboarding.
+- Data ownership: the user's data exports in open formats (PDF, CSV, plain text, PNG) without paying — charging a user to export their own data is a doctrine violation whatever the monetisation shape. Where the product is offline-capable, the core loop works with zero connectivity and the main job never requires an account.
+- Notifications: every notification is actionable in one tap or it is not sent. Sensitive content is masked on lock-screen surfaces by default — message previews, health data, document titles. Marketing notifications are out of scope unless the owner explicitly asks. Every type the product sends is drawn in the design file, including the privacy-masked variant.
 - Extend the design file with new pages for new feature groups (section 9.7), never by redrawing old pages.
 
 ### Phase 7. App spec and platform checklists
@@ -466,6 +484,12 @@ Always include first launch with permissions, the main job, a fix-a-mistake path
 | D2 Screens · Android | Material 3 adaptations at 412 x 915 where the platform differs; others are shared |
 | E Motion & IX | Storyboards for the key moments with timing, Reduce Motion, haptics and screen-reader lines |
 | F Platform surfaces | Share targets, quick actions, widgets, tablet and foldable layouts |
+| Splash | The launch ceremony frames in both themes with the animation storyboard and reduce-motion fallback |
+| Paywalls | Upgrade and purchase surfaces with the honest-paywall rules applied — store price strings, visible restore, no fake urgency |
+| Notifications | Every notification type as a rendered example, incl. the privacy-masked lock-screen variant and permission-denied fallback |
+| Store | Listing art, screenshots and the icon breakdown per target store |
+| A11y | Large-text scaling and screen-reader order for the densest screens, where the product's audience needs it |
+| L10n | Longest-string language copies of overflow-prone screens |
 | G, H, I ... | One page per later feature group (tools, sign, business, paid surfaces) |
 | V App journey | The wired review copy (9.5) |
 | Z Before refresh | Editable old versions of rebuilt screens, kept as reference |
@@ -477,13 +501,14 @@ Always include first launch with permissions, the main job, a fix-a-mistake path
 3. Components: build each control once with properties, then use instances everywhere.
 4. Journeys board.
 5. Screens: iPhone first, then Android adaptations. Light, then Dark copies, then localised copies (pick the longest-string language to catch overflow).
-6. Motion and IX storyboards.
-7. Platform surfaces.
-8. Prototype: wire the taps for every journey and add flow starts. List the wired taps in the handoff.
-9. Export one preview PNG per page to `design/figcraft/previews/`.
-10. **Critique pass**: hostile review scored on quality, originality, type, spacing, colour, hierarchy, interaction, accessibility, responsiveness. Fix, re-screenshot, record the fixes.
-11. **Accessibility pass**: computed contrast (text >= 4.5:1 in both modes, critical overlays higher), touch targets measured (44 pt / 48 dp), labels and Reduce Motion specified for every control.
-12. **Handoff doc** (9.6). The stage is done here.
+6. Essential states: empty, loading, error and offline states drawn for every screen. An empty state teaches what the screen is for and offers the first action — a bare "no items" label is unfinished design. Offline is a designed state, not an error page, wherever the product is offline-capable.
+7. Motion and IX storyboards.
+8. Platform surfaces.
+9. Prototype: wire the taps for every journey and add flow starts. List the wired taps in the handoff.
+10. Export one preview PNG per page to `design/figcraft/previews/`.
+11. **Critique pass**: hostile review scored on quality, originality, type, spacing, colour, hierarchy, interaction, accessibility, responsiveness. Fix, re-screenshot, record the fixes.
+12. **Accessibility pass**: computed contrast (text >= 4.5:1 in both modes, critical overlays higher), touch targets measured (44 pt / 48 dp), labels and Reduce Motion specified for every control.
+13. **Handoff doc** (9.6). The stage is done here.
 
 Evidence for each tick names the page, frame ids, counts (e.g. "19 iPhone frames, 2 Android frames, 23 icons, 24 components") and the preview file.
 
@@ -599,6 +624,17 @@ The loop that turns docs into a product the owner likes:
 5. **Report precisely**: say what is done and what is not. If an earlier "done" covered only part of the ask, correct it explicitly.
 6. **Commit the round**, then suggest the next most valuable improvement (often removing or merging, not adding).
 
+## 9c. Security and release hardening
+
+Security work is part of the release checklist, not a separate audit season:
+
+- **No known-vulnerable dependency ships.** Scan the dependency graph before every release (the platform's advisory tooling or an OSV scanner). An unpatched high or critical CVE in the tree blocks release; exceptions are written with reason and an expiry date, never silent.
+- **Secrets never enter the repo** — keys live in keystores, CI secret stores or gitignored env files. Scan history, not just the working tree. A leaked secret is rotated; deleting it from history alone is not a fix.
+- **Android release artifacts are hardened**: minification and resource shrinking on, keep-rules reviewed whenever reflection-heavy libraries enter (serialisation, DI, JNI bindings are the usual suspects). A debuggable or unminified release artifact is a defect.
+- **Obfuscation is a cost-raiser, not a vault.** Assume the reader of a shipped binary is a tireless automated agent, not a bored human: reverse engineering is increasingly machine-driven and cheap. Consequences: anything that must stay secret never ships in the binary; embedded API keys are scoped, rotatable and treated as public from birth; paid entitlements verify against the store receipt, never against client logic a patcher can flip.
+- **Deep links, share intents and external payloads are untrusted input**: parse defensively, ignore junk, surface nothing loudly at the user. Exported activities and universal links are minimal and intentional.
+- **Error reporting never leaks**: stable synthetic codes only — no user content, file paths or free-text device data (restated here because it is security, not just telemetry).
+
 ## 10. Writing style for docs
 
 - Short declarative sentences, plain words. Tables over prose. One fact per list line.
@@ -660,3 +696,9 @@ The loop that turns docs into a product the owner likes:
 - [ ] Any shipped RTL locale has mirrored, tested layouts — not strings alone. The handedness decision is documented.
 - [ ] The shipped commit is tagged; merged branches are deleted.
 - [ ] Visual QA closed with a human sign-off, name and date recorded.
+- [ ] Toolchain pinned to latest stable at birth in one catalog; OS floors recorded with reasons; upgrades landed as their own commits.
+- [ ] CVE and secret scans clean or exceptions written with expiry; Android release minified and shrunk; entitlements verify against store receipts only.
+- [ ] First-run path verified free of walls: core value first, permissions in context, no paywall or tracking prompt on first run.
+- [ ] User data exports in open formats without payment; notifications one-tap actionable with sensitive content masked.
+- [ ] Essential states (empty, loading, error, offline) drawn per screen; splash, paywall, notification and store pages exist in the design file.
+- [ ] README presents the product: generated banner and icon, direction sentence, canonical asset folder with light/dark/mono variants.
