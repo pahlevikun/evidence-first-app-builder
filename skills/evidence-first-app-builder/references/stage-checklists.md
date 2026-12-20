@@ -30,6 +30,7 @@ Copy the relevant block into the project checklist and work it in order.
 - [ ] Priority matrix phases the work; the owner signed the scope with a date
 - [ ] Design direction doc: the metaphor in one sentence, keep/leave table against references, banned list
 - [ ] Tokens exist as variables with light and dark modes — zero raw hex in frames
+- [ ] Colour composition written as principles: tinted neutrals, surfaces-majority/accents-minority rhythm, one deep anchor per screen, dark mode re-keyed not inverted
 - [ ] Components built once with properties; instances everywhere else
 - [ ] Every journey is a connected flow with tap counts
 - [ ] Every screen drawn in light and dark; longest-string language copy drawn for overflow-prone screens
