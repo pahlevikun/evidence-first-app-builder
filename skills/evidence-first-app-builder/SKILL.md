@@ -448,6 +448,7 @@ Then write **Direction** as decisions before any drawing:
 - One-sentence direction and 4-6 visual principles.
 - Anti-patterns rejected in review (e.g. a colour reserved for one signal used elsewhere, dense plain lists, overlapping cards).
 - Tokens table for Light and Dark with **computed contrast** next to each text pair.
+- Colour composition rules, decided as principles not hexes: neutrals are tinted (never dead gray or pure white/black on chrome), surfaces hold the large majority of the screen with accents a clear minority and the primary action the smallest share, one deep value anchor per screen, dark mode re-keyed per role (accents shift luminous, elevation direction inverts) rather than inverted. The hue family and saturation posture are per-product voice; the composition is the discipline.
 - Type scale per platform, shape, space, radius, elevation, motion tokens.
 - Market and form-factor rules from 5.10 (country variants, tablet, foldable, desktop) that change layouts.
 
