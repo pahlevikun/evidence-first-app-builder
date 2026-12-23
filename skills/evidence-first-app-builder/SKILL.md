@@ -20,6 +20,7 @@ The method is fixed. The stack is not. Choose the stack from the requirements (s
 - [Reference architectures](references/reference-architectures.md): proven module shapes per common stack, as starting points not mandates.
 - [Stage micro-checklists](references/stage-checklists.md): the fine-grained per-phase completion contract — copy each block into the project checklist and tick with evidence.
 - [Worked feature gate](examples/offline-ledger.md) and [journey example](examples/offline-ledger-journey.json): compact fictional records, with runtime gaps left explicit.
+- [Research corpus case study](examples/research-corpus-case-study.md): a real overnight production of a 21,000-line evidence corpus - the method at scale, with parallel-agent lessons, integrity failures, and ten candidate method extensions.
 
 **The heart of the method is docs and design before execution.** Most of the value comes from three things done before code: planning the features (section 5), building the design file in FigCraft (section 9), and writing the handoff that ties every screen to real logic. Code is the last step of a feature, not the first.
 
@@ -124,8 +125,9 @@ Each phase ends with its docs and checklist ticks committed.
 3. `docs/00-platform-approach.md`: options per platform, dated constraints found. Include the store-review position of the product category — a category the stores reject is fatal, and the time to learn that is now.
 4. `docs/01-competitor-study.md`: table *App | Free tier | Paid | Paywalled*. Per competitor: Features, Complaints (from reviews), **Take**, **Skip**. Mark dead competitors with their death date and cause where knowable — they are the cheapest research you will ever read. End with "Our position".
 5. `docs/02-core-approach.md`: candidates for the hard part, compared on licence, size, speed, accuracy. Open with the existing-asset audit (5.14): what the team already owns that this product needs.
-6. `docs/03-build-plan.md`, opening with **0. Sharpened brief** (section 5.3), then **Definition of done** as *# | Criterion | Bar | Checked by* (mark unmeasured bars "tune"), milestones that each end in a check a third party can run, spikes, and open items for the owner (name, minimum OS, pricing). The markets decision belongs here, before design: it fixes the launch language list.
-7. Feature studies (`04-`, `06-`, ...): F-numbered features with what/why, module, function signatures, algorithm, interface shape, licence of any model, and **one test recipe per feature** (section 6).
+6. `docs/02b-distribution-study.md`: how the product reaches users — store-search shelf occupation for the category's keywords, each scaled competitor's actual acquisition engine, demand seasonality, channel reality per launch market, and community rules that forbid direct marketing. A superior product that cannot reach its users at the moment of need is not a business, and in a real hostile review of a large corpus this absence was graded kill-level (case study, section 6.1). If the study cannot name a plausible engine matched to the product's nature, that is a kill-criteria input, not a marketing problem to solve later.
+7. `docs/03-build-plan.md`, opening with **0. Sharpened brief** (section 5.3), then **Definition of done** as *# | Criterion | Bar | Checked by* (mark unmeasured bars "tune"), milestones that each end in a check a third party can run, spikes, and open items for the owner (name, minimum OS, pricing). The markets decision belongs here, before design: it fixes the launch language list.
+8. Feature studies (`04-`, `06-`, ...): F-numbered features with what/why, module, function signatures, algorithm, interface shape, licence of any model, and **one test recipe per feature** (section 6).
 
 ### Phase 0b. Feature planning and design (before any feature code)
 
