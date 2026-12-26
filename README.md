@@ -1,11 +1,8 @@
-<!-- markdownlint-disable MD041 -->
-<!-- markdownlint-configure-file {"MD033": {"allowed_elements": ["p", "img"]}} -->
-
 <p align="center">
-  <img src="assets/logo-animated.svg" alt="Evidence-first app builder. Docs and design before code." width="100%" />
+  <img src="assets/logo-animated.svg" alt="Evidence-first App Builder — Plan before you build" width="100%" />
 </p>
 
-# <img src="assets/icon.svg" alt="" width="28" height="28" align="top" /> evidence-first-app-builder
+# <img src="assets/icon.svg" alt="" width="28" height="28" align="top" /> Evidence-first App Builder
 
 A skill for AI coding agents (and people) that builds an app docs and design first, then code.
 
