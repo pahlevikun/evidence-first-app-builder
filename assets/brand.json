@@ -1,0 +1,23 @@
+{
+  "product": "Evidence-first App Builder",
+  "id": "evidence-first-app-builder",
+  "selection": "A",
+  "tagline": "Plan before you build",
+  "workflow": [
+    "Plan",
+    "Design",
+    "Prove"
+  ],
+  "colors": [
+    "#587796",
+    "#14283d",
+    "#111c2b",
+    "#eceeee"
+  ],
+  "font": "Lekuk",
+  "tier": "Full",
+  "darkIconColors": [
+    "#2e4354",
+    "#16242f"
+  ]
+}
